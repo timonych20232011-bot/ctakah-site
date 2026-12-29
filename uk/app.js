@@ -270,7 +270,7 @@
           </div>
         </section>
 
-        <p class="uk-tiers__note"><strong>Примечание.</strong> ${highlight(tiers.note, query)}</p>
+        <p class="uk-tiers__note">${highlight(tiers.note, query)}</p>
       </section>`;
   };
 
