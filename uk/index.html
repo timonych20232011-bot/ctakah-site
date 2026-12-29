@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f9fb">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('ctakah-theme');
+        const theme = saved === 'dark' || saved === 'light'
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch {}
+    })();
+  </script>
+  <meta name="description" content="Уголовный кодекс сервера CTAKAH — структурированный свод законов с разделами, главами, статьями и поиском.">
+  <title>УК — Уголовный кодекс CTAKAH</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="uk.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-discord" viewBox="0 0 24 24">
+      <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/>
+    </symbol>
+    <symbol id="icon-uk" viewBox="0 0 24 24">
+      <path d="M5 3h10l4 4v14H5V3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M15 3v4h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M8 11h8M8 15h8M8 18h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <header class="header is-scrolled" id="top">
+    <div class="container header__inner">
+      <a class="brand" href="../index.html" aria-label="CTAKAH — на главную">
+        <img class="brand__mark" src="assets/logo.svg" alt="" width="38" height="38">
+        <span class="brand__text">
+          <span class="brand__name">CTAKAH</span>
+          <span class="brand__tag">VANILLA+ · RP</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="primary-nav" aria-label="Основная навигация">
+        <a class="nav__link" href="../index.html#about">О сервере</a>
+        <a class="nav__link" href="../index.html#features">Особенности</a>
+        <a class="nav__link" href="../index.html#beta">ЗБТ</a>
+        <a class="nav__link nav__link--uk is-active" href="uk/" data-uk-link aria-current="page" title="Уголовный кодекс сервера" aria-label="УК — Уголовный кодекс сервера">
+          <svg class="icon" aria-hidden="true"><use href="#icon-uk"/></svg>
+          УК
+        </a>
+        <a class="nav__link nav__link--cta" href="https://discord.gg/BSBQdkywv8" data-discord-link target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#icon-discord"/></svg>
+          Discord
+        </a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Включить тёмную тему" aria-pressed="false" title="Сменить тему">
+          <svg class="icon theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg class="icon theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.2a7.8 7.8 0 1 0 6.3 10.8 7 7 0 0 1-6.3-10.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="primary-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="uk-page" id="uk-top">
+    <div class="container">
+      <div class="uk-topbar">
+        <a class="uk-back" href="../index.html">
+          <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7 7 17M16 8H7v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          На главную
+        </a>
+        <span class="uk-topbar__status" data-uk-status></span>
+      </div>
+
+      <!-- Заголовок документа -->
+      <header class="uk-masthead">
+        <p class="uk-masthead__eyebrow">Официальный документ · CTAKAH</p>
+        <h1 data-uk-title>Уголовный кодекс CTAKAH</h1>
+        <p class="uk-masthead__subtitle" data-uk-subtitle></p>
+        <div class="uk-masthead__meta">
+          <span data-uk-edition></span>
+          <span class="uk-masthead__sep" aria-hidden="true"></span>
+          <span data-uk-count></span>
+        </div>
+      </header>
+
+      <div class="uk-notice" role="note">
+        <span class="uk-notice__pixel" aria-hidden="true"></span>
+        <p data-uk-notice></p>
+      </div>
+
+      <!-- Поиск -->
+      <div class="uk-toolbar">
+        <div class="uk-search">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="uk-search" type="search" placeholder="Поиск по статьям, пунктам и наказаниям…" aria-label="Поиск по статьям кодекса" autocomplete="off">
+          <button id="uk-search-clear" class="uk-search__clear" type="button" aria-label="Очистить поиск" hidden>×</button>
+        </div>
+        <span id="uk-result-count" class="uk-toolbar__count" aria-live="polite"></span>
+        <p id="uk-empty" class="uk-empty" hidden>По вашему запросу ничего не найдено. Попробуйте другой номер статьи или слово.</p>
+      </div>
+
+      <div class="uk-layout">
+        <aside class="uk-toc" aria-label="Содержание кодекса">
+          <p class="uk-toc__title">Содержание</p>
+          <div class="uk-toc__list" id="uk-toc-list"></div>
+        </aside>
+
+        <div class="uk-document" id="uk-content"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="brand brand--small" href="../index.html">
+        <img class="brand__mark" src="assets/logo.svg" alt="" width="30" height="30">
+        <span class="brand__name">CTAKAH</span>
+      </a>
+      <p class="footer__note">Не является официальным продуктом Mojang Studios или Microsoft.</p>
+      <p class="footer__copy">© <span data-year>2026</span> CTAKAH</p>
+    </div>
+  </footer>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/main.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

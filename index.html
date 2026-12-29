@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f9fb">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('ctakah-theme');
+        const theme = saved === 'dark' || saved === 'light'
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch {}
+    })();
+  </script>
+  <meta name="description" content="CTAKAH — Minecraft Java Edition сервер в формате Vanilla+ с лёгкими RP-элементами, своей экономикой и миром, который создают игроки. Сейчас идёт закрытый бета-тест (ЗБТ).">
+  <title>CTAKAH — Vanilla+ сервер с лёгким RP</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <!-- Иконки -->
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-discord" viewBox="0 0 24 24">
+      <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/>
+    </symbol>
+    <symbol id="icon-uk" viewBox="0 0 24 24">
+      <path d="M5 3h10l4 4v14H5V3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M15 3v4h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M8 11h8M8 15h8M8 18h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label="CTAKAH — на главную">
+        <img class="brand__mark" src="assets/logo.svg" alt="" width="38" height="38">
+        <span class="brand__text">
+          <span class="brand__name">CTAKAH</span>
+          <span class="brand__tag">VANILLA+ · RP</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="primary-nav" aria-label="Основная навигация">
+        <a class="nav__link" href="#about">О сервере</a>
+        <a class="nav__link" href="#features">Особенности</a>
+        <a class="nav__link" href="#atmosphere">Атмосфера</a>
+        <a class="nav__link" href="#beta">ЗБТ</a>
+        <a class="nav__link nav__link--uk" href="uk/" data-uk-link title="Уголовный кодекс сервера" aria-label="УК — Уголовный кодекс сервера">
+          <svg class="icon" aria-hidden="true"><use href="#icon-uk"/></svg>
+          УК
+        </a>
+        <a class="nav__link nav__link--cta" href="https://discord.gg/BSBQdkywv8" data-discord-link target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#icon-discord"/></svg>
+          Discord
+        </a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Включить тёмную тему" aria-pressed="false" title="Сменить тему">
+          <svg class="icon theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg class="icon theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.2a7.8 7.8 0 1 0 6.3 10.8 7 7 0 0 1-6.3-10.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="primary-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="hero__badge reveal">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-beta-status>Идёт закрытый бета-тест · Заявка в Discord</span>
+          </div>
+
+          <h1 class="hero__title reveal" id="hero-title">CTAKAH<span class="hero__title-dot">.</span></h1>
+          <div class="pixel-ornament reveal" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <p class="hero__slogan reveal">Ваниль с характером. Истории — от вас.</p>
+
+          <p class="hero__subtitle reveal">
+            Minecraft Java Edition: классическое выживание Vanilla+ с лёгкими RP-элементами,
+            своей экономикой и миром, который наполняют сами игроки.
+          </p>
+
+          <div class="ip-card reveal">
+            <div class="ip-card__info">
+              <span class="ip-card__label">IP-адрес сервера</span>
+              <code class="ip-card__value" data-server-ip>ctakah.zov.tatar</code>
+            </div>
+            <button class="copy-btn" type="button" data-copy-ip aria-label="Скопировать IP-адрес">
+              <svg class="icon icon--copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="copy-btn__text">Копировать</span>
+            </button>
+          </div>
+
+          <div class="hero__actions reveal">
+            <button class="btn btn--primary" type="button" data-copy-ip>
+              <span class="btn__label">Начать играть</span>
+              <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <a class="btn btn--ghost" href="https://discord.gg/BSBQdkywv8" data-discord-link target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true"><use href="#icon-discord"/></svg>
+              Наш Discord
+            </a>
+          </div>
+          <p class="hero__feedback" data-copy-feedback role="status" aria-live="polite"></p>
+
+          <div class="hero__meta reveal">
+            <span>Java Edition</span>
+            <span class="hero__meta-sep" aria-hidden="true"></span>
+            <span data-version>26.3</span>
+            <span class="hero__meta-sep" aria-hidden="true"></span>
+            <span>Vanilla+ · лёгкий RP</span>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal" aria-hidden="true">
+          <div class="hero__visual-glow"></div>
+          <div class="hero__art">
+            <svg viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg" class="scene">
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f2f9fe"/>
+                  <stop offset="62%" stop-color="#e1f1fb"/>
+                  <stop offset="100%" stop-color="#d4eaf8"/>
+                </linearGradient>
+                <radialGradient id="horizon" cx="50%" cy="76%" r="52%">
+                  <stop offset="0%" stop-color="#62b6e8" stop-opacity=".32"/>
+                  <stop offset="55%" stop-color="#62b6e8" stop-opacity=".08"/>
+                  <stop offset="100%" stop-color="#62b6e8" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity=".72"/>
+                  <stop offset="100%" stop-color="#e9f6ff" stop-opacity=".32"/>
+                </linearGradient>
+                <linearGradient id="liquid" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#9cdcff"/>
+                  <stop offset="100%" stop-color="#3c9bd8"/>
+                </linearGradient>
+              </defs>
+
+              <rect width="520" height="520" fill="url(#sky)"/>
+              <rect width="520" height="520" fill="url(#horizon)"/>
+
+              <g fill="#62b6e8" opacity=".5">
+                <rect x="74" y="72" width="3" height="3"/><rect x="148" y="118" width="2" height="2"/>
+                <rect x="222" y="62" width="2" height="2"/><rect x="368" y="88" width="3" height="3"/>
+                <rect x="430" y="150" width="2" height="2"/><rect x="96" y="190" width="2" height="2"/>
+                <rect x="312" y="140" width="2" height="2"/><rect x="462" y="228" width="2" height="2"/>
+                <rect x="60" y="244" width="2" height="2"/><rect x="404" y="58" width="2" height="2"/>
+              </g>
+
+              <rect x="392" y="96" width="34" height="34" rx="4" fill="#ffffff" opacity=".9"/>
+              <rect x="398" y="102" width="8" height="8" fill="#cde8f9" opacity=".8"/>
+              <rect x="412" y="116" width="6" height="6" fill="#cde8f9" opacity=".65"/>
+
+              <path d="M0 360h40v-24h32v-20h36v20h28v-36h40v36h32v-16h36v16h44v-28h36v28h32v-20h36v20h28v-32h40v32h40v160H0Z" fill="#c6dfef"/>
+              <path d="M0 418h44v-22h36v22h40v-34h44v34h36v-18h40v18h48v-28h36v28h44v-16h44v16h48v102H0Z" fill="#aacce2"/>
+              <rect x="0" y="470" width="520" height="50" fill="#93bdd8"/>
+
+              <g class="scene__emblem">
+                <ellipse cx="260" cy="352" rx="86" ry="18" fill="#1c74a8" opacity=".12"/>
+                <path d="M204 174h112l-14 154c-1 10-8 16-18 16h-48c-10 0-17-6-18-16l-14-154Z" fill="url(#glass)" stroke="#1c74a8" stroke-opacity=".45" stroke-width="2"/>
+                <path d="M213 268h94l-6 56c-1 8-6 14-14 14h-54c-8 0-13-6-14-14l-6-56Z" fill="url(#liquid)" opacity=".94"/>
+                <rect x="209" y="262" width="102" height="6" rx="2" fill="#d5f1ff" opacity=".95"/>
+                <rect x="198" y="168" width="124" height="8" rx="3" fill="#ffffff" fill-opacity=".75" stroke="#1c74a8" stroke-opacity=".45" stroke-width="1.5"/>
+                <path d="M220 190l8 128" stroke="#ffffff" stroke-opacity=".75" stroke-width="4" stroke-linecap="round"/>
+                <rect x="292" y="196" width="4" height="28" rx="2" fill="#ffffff" opacity=".7"/>
+                <rect x="170" y="216" width="6" height="6" fill="#2f94cb" opacity=".85"/>
+                <rect x="348" y="232" width="5" height="5" fill="#2f94cb" opacity=".7"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="visual-chip visual-chip--top">
+            <span class="visual-chip__dot"></span>
+            VANILLA+ · RP
+          </div>
+          <div class="visual-chip visual-chip--bottom">
+            JAVA EDITION · <span data-version>26.3</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- О СЕРВЕРЕ -->
+    <section class="section section--alt" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">01 / О сервере</span>
+          <h2 class="section__title" id="about-title">Знакомый Minecraft, только живее</h2>
+          <p class="section__desc">
+            CTAKAH — сервер выживания в формате Vanilla+: привычная ваниль в основе,
+            аккуратные дополнения сверху и лёгкий RP, который добавляет поводы общаться.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="about-card reveal">
+            <span class="about-card__tag">Основа</span>
+            <h3>Vanilla+ без перегрузки</h3>
+            <p>
+              Добыча, крафт, фермы, деревушки и исследование мира остаются теми же.
+              Дополнительные механики не заменяют классику, а делают её разнообразнее.
+            </p>
+          </article>
+          <article class="about-card reveal">
+            <span class="about-card__tag">Дополнение</span>
+            <h3>RP по настроению</h3>
+            <p>
+              Экономика, роли и профессии дают контекст для сделок и разговоров.
+              Включаться в них можно тогда, когда хочется — никто не заставляет играть «по сценарию».
+            </p>
+          </article>
+        </div>
+
+        <p class="about-note reveal">
+          <strong>Важно:</strong> CTAKAH — не полноценный RPG-проект. Здесь не нужно постоянно
+          отыгрывать персонажа или следовать сложным RP-правилам. Можно просто строить,
+          исследовать и играть с друзьями — а можно постепенно втянуться в жизнь сервера.
+        </p>
+      </div>
+    </section>
+
+    <!-- ОСОБЕННОСТИ -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">02 / Особенности</span>
+          <h2 class="section__title" id="features-title">Что делает мир объёмнее</h2>
+          <p class="section__desc">
+            Системы аккуратно встроены в ваниль: они дают больше способов взаимодействовать,
+            но не превращают игру в набор команд и правил.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature reveal">
+            <div class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9L12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 7.5 12 12l9-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Классическое выживание Vanilla+</h3>
+            <p>Привычный цикл добычи, крафта и строительства. Без навязанного прогресса и лишнего шума.</p>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M16 6.5a3 3 0 0 1 0 5.5m2 2c2 .9 3 2.4 3 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Лёгкие RP-механики</h3>
+            <p>Общение, сделки и совместные решения между игроками. Никакой обязательной отыгровки — только по желанию.</p>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 10h18M7 15h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M7 3v3m10-3v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Экономика и банк</h3>
+            <p>Собственная валюта, счета и переводы. У товаров появляется цена, а у торговли — понятный повод договариваться.</p>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 7.8 8 9 4.6-1.2 8-4.5 8-9V6l-8-3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Роли и профессии</h3>
+            <p>Банкиры, охрана и другие занятия, которые дают повод помогать друг другу и влиять на жизнь сервера.</p>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.4L20 9.5l-4 3.8.9 5.6L12 16.3 7.1 18.9l.9-5.6-4-3.8 5.4-1.1L12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Уникальные предметы и механики</h3>
+            <p>Дополнительные вещи и системы, которые расширяют обычный Minecraft и сохраняют его узнаваемую атмосферу.</p>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Свои истории и события</h3>
+            <p>Открыть лавку, организовать ярмарку или просто собраться компанией — поводы появляются у самих игроков.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- АТМОСФЕРА И СООБЩЕСТВО -->
+    <section class="section section--alt" id="atmosphere" aria-labelledby="atmosphere-title">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">03 / Атмосфера и сообщество</span>
+          <h2 class="section__title" id="atmosphere-title">Жизнь сервера собирают игроки</h2>
+          <p class="section__desc">
+            У CTAKAH нет жёсткого сценария: мир становится интересным благодаря людям,
+            которые в нём встречаются и придумывают себе занятия.
+          </p>
+        </div>
+
+        <div class="life-grid">
+          <div class="life-item reveal">
+            <span class="life-item__index">01</span>
+            <h3>Строят вместе</h3>
+            <p>От уютной базы до общих городов и дорог — каждая постройка меняет облик мира.</p>
+          </div>
+          <div class="life-item reveal">
+            <span class="life-item__index">02</span>
+            <h3>Торгуют и договариваются</h3>
+            <p>Обмениваются ресурсами, открывают лавки и договариваются о сделках напрямую.</p>
+          </div>
+          <div class="life-item reveal">
+            <span class="life-item__index">03</span>
+            <h3>Общаются</h3>
+            <p>Знакомятся в чате и Discord, собираются в общие компании и просто проводят время вместе.</p>
+          </div>
+          <div class="life-item reveal">
+            <span class="life-item__index">04</span>
+            <h3>Придумывают занятия</h3>
+            <p>Свои события, задания и истории — всё, что хочется сделать вместе с другими.</p>
+          </div>
+        </div>
+
+        <div class="atmosphere-quote reveal">
+          <p>
+            Можно тихо обустраивать ферму и исследовать биомы, а можно открыть дело,
+            нанять охрану и устроить ярмарку. Оба варианта — настоящая жизнь CTAKAH.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЗБТ -->
+    <section class="section" id="beta" aria-labelledby="beta-title">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">04 / Закрытый бета-тест</span>
+          <h2 class="section__title" id="beta-title">ЗБТ: заглянуть раньше всех</h2>
+          <p class="section__desc">Сейчас сервер проходит закрытое бета-тестирование — до официального старта проверяем механики вместе с первыми игроками.</p>
+        </div>
+
+        <div class="beta-card reveal">
+          <div class="beta-card__intro">
+            <div class="beta-card__label">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-beta-status-short>Идёт сейчас</span>
+            </div>
+            <div class="beta-card__badge" data-beta-badge>ЗБТ</div>
+            <h3 class="beta-card__title" data-beta-title>Закрытый бета-тест</h3>
+            <p class="beta-card__text" data-beta-text>
+              CTAKAH сейчас на этапе закрытого бета-тестирования. Участники одними из первых
+              познакомятся с сервером, испытают механики и помогут выявить ошибки до официального старта.
+            </p>
+            <p class="beta-card__text" data-beta-join>
+              Хотите попасть? Перейдите в Discord-сервер CTAKAH и найдите канал для заявок на ЗБТ.
+              Количество мест может быть ограничено.
+            </p>
+
+            <div class="beta-card__actions">
+              <a class="btn btn--primary btn--beta" href="https://discord.gg/BSBQdkywv8" data-discord-link target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#icon-discord"/></svg>
+                <span class="btn__label">Подать заявку на ЗБТ</span>
+                <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <p class="beta-card__hint">Откройте Discord → найдите канал заявок на ЗБТ</p>
+            </div>
+          </div>
+
+          <dl class="beta-facts">
+            <div class="beta-fact">
+              <dt>Этап</dt>
+              <dd data-beta-stage>Закрытый бета-тест</dd>
+            </div>
+            <div class="beta-fact">
+              <dt>Версия</dt>
+              <dd data-version>26.3</dd>
+            </div>
+            <div class="beta-fact">
+              <dt>Как попасть</dt>
+              <dd data-beta-how>Заявка в Discord</dd>
+            </div>
+            <div class="beta-fact">
+              <dt>Места</dt>
+              <dd data-beta-seats>Могут быть ограничены</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISCORD CTA -->
+    <section class="section section--alt" id="discord" aria-labelledby="discord-title">
+      <div class="container">
+        <div class="discord-banner reveal">
+          <div class="discord-banner__content">
+            <span class="eyebrow">05 / Сообщество</span>
+            <h2 class="section__title" id="discord-title">Заявка на ЗБТ и общение</h2>
+            <p class="section__desc">
+              Сейчас идёт закрытый бета-тест: подать заявку можно в Discord-сервере CTAKAH.
+              Там же новости, обсуждение механик и поиск напарников.
+            </p>
+          </div>
+          <a class="btn btn--primary" href="https://discord.gg/BSBQdkywv8" data-discord-link target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#icon-discord"/></svg>
+            <span class="btn__label">Подать заявку</span>
+            <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="brand brand--small" href="#top">
+        <img class="brand__mark" src="assets/logo.svg" alt="" width="30" height="30">
+        <span class="brand__name">CTAKAH</span>
+      </a>
+      <p class="footer__note">Не является официальным продуктом Mojang Studios или Microsoft.</p>
+      <p class="footer__copy">© <span data-year>2026</span> CTAKAH</p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
