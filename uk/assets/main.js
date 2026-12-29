@@ -35,13 +35,23 @@
     });
   }
 
-  // Ссылка «УК»: на веб-сервере — относительный путь (работает и на GitHub Pages), локально — файл.
+  // Ссылки на внутренние страницы: относительные пути работают и локально, и на GitHub Pages.
   const isWebServer = location.protocol === 'http:' || location.protocol === 'https:';
   const isOnUkPage = /(^|\/)uk\/[^/]*$/.test(location.pathname);
+  const isOnWikiPage = /(^|\/)wiki\/[^/]*$/.test(location.pathname);
+  const isOnSubPage = isOnUkPage || isOnWikiPage;
+
   document.querySelectorAll('[data-uk-link]').forEach((link) => {
     if (link.hasAttribute('data-single-uk')) return;
-    if (isOnUkPage) link.href = isWebServer ? './' : 'index.html';
+    if (isOnUkPage) link.href = './';
+    else if (isOnSubPage) link.href = '../uk/';
     else link.href = isWebServer ? 'uk/' : 'uk/index.html';
+  });
+
+  document.querySelectorAll('[data-wiki-link]').forEach((link) => {
+    if (isOnWikiPage) link.href = './';
+    else if (isOnSubPage) link.href = '../wiki/';
+    else link.href = isWebServer ? 'wiki/' : 'wiki/index.html';
   });
 
   /* ---------------------------------------------------------

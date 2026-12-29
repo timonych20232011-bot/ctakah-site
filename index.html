@@ -15,8 +15,8 @@
       } catch {}
     })();
   </script>
-  <meta name="description" content="CTAKAH — Minecraft Java Edition сервер в формате Vanilla+ с лёгкими RP-элементами, своей экономикой и миром, который создают игроки. Сейчас идёт закрытый бета-тест (ЗБТ).">
-  <title>CTAKAH — Vanilla+ сервер с лёгким RP</title>
+  <meta name="description" content="CTAKAH — ролевой Paper-сервер в стилистике Vanilla+: живой быт, понятный порядок, банк, гвардия, штрафы и тактильные RP-механики. Сейчас идёт ЗБТ.">
+  <title>CTAKAH — ролевой Vanilla+ RP-сервер</title>
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="css/fonts.css">
@@ -50,6 +50,7 @@
       <nav class="nav" id="primary-nav" aria-label="Основная навигация">
         <a class="nav__link" href="#about">О сервере</a>
         <a class="nav__link" href="#beta">ЗБТ</a>
+        <a class="nav__link" href="wiki/" data-wiki-link>Wiki</a>
         <a class="nav__link nav__link--uk" href="uk/" data-uk-link title="Уголовный кодекс сервера" aria-label="УК — Уголовный кодекс сервера">
           <svg class="icon" aria-hidden="true"><use href="#icon-uk"/></svg>
           УК
@@ -84,11 +85,11 @@
 
           <h1 class="hero__title reveal" id="hero-title">CTAKAH<span class="hero__title-dot">.</span></h1>
           <div class="pixel-ornament reveal" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <p class="hero__slogan reveal">Ваниль с характером. Истории — от вас.</p>
+          <p class="hero__slogan reveal">Живой быт. Понятный порядок.</p>
 
           <p class="hero__subtitle reveal">
-            Minecraft Java Edition: классическое выживание Vanilla+ с лёгкими RP-элементами,
-            своей экономикой и миром, который наполняют сами игроки.
+            Ролевой Paper-сервер в стилистике Vanilla+: тактильные детали, понятная служебная логика
+            и мир, который реагирует на действия игроков.
           </p>
 
           <div class="ip-card reveal">
@@ -120,7 +121,7 @@
             <span class="hero__meta-sep" aria-hidden="true"></span>
             <span data-version>26.3</span>
             <span class="hero__meta-sep" aria-hidden="true"></span>
-            <span>Vanilla+ · лёгкий RP</span>
+            <span>Vanilla+ · RP</span>
           </div>
         </div>
 
@@ -148,10 +149,8 @@
                   <stop offset="100%" stop-color="#3c9bd8"/>
                 </linearGradient>
               </defs>
-
               <rect width="520" height="520" fill="url(#sky)"/>
               <rect width="520" height="520" fill="url(#horizon)"/>
-
               <g fill="#62b6e8" opacity=".5">
                 <rect x="74" y="72" width="3" height="3"/><rect x="148" y="118" width="2" height="2"/>
                 <rect x="222" y="62" width="2" height="2"/><rect x="368" y="88" width="3" height="3"/>
@@ -159,15 +158,12 @@
                 <rect x="312" y="140" width="2" height="2"/><rect x="462" y="228" width="2" height="2"/>
                 <rect x="60" y="244" width="2" height="2"/><rect x="404" y="58" width="2" height="2"/>
               </g>
-
               <rect x="392" y="96" width="34" height="34" rx="4" fill="#ffffff" opacity=".9"/>
               <rect x="398" y="102" width="8" height="8" fill="#cde8f9" opacity=".8"/>
               <rect x="412" y="116" width="6" height="6" fill="#cde8f9" opacity=".65"/>
-
               <path d="M0 360h40v-24h32v-20h36v20h28v-36h40v36h32v-16h36v16h44v-28h36v28h32v-20h36v20h28v-32h40v32h40v160H0Z" fill="#c6dfef"/>
               <path d="M0 418h44v-22h36v22h40v-34h44v34h36v-18h40v18h48v-28h36v28h44v-16h44v16h48v102H0Z" fill="#aacce2"/>
               <rect x="0" y="470" width="520" height="50" fill="#93bdd8"/>
-
               <g class="scene__emblem">
                 <ellipse cx="260" cy="352" rx="86" ry="18" fill="#1c74a8" opacity=".12"/>
                 <path d="M204 174h112l-14 154c-1 10-8 16-18 16h-48c-10 0-17-6-18-16l-14-154Z" fill="url(#glass)" stroke="#1c74a8" stroke-opacity=".45" stroke-width="2"/>
@@ -181,14 +177,8 @@
               </g>
             </svg>
           </div>
-
-          <div class="visual-chip visual-chip--top">
-            <span class="visual-chip__dot"></span>
-            VANILLA+ · RP
-          </div>
-          <div class="visual-chip visual-chip--bottom">
-            JAVA EDITION · <span data-version>26.3</span>
-          </div>
+          <div class="visual-chip visual-chip--top"><span class="visual-chip__dot"></span>VANILLA+ · RP</div>
+          <div class="visual-chip visual-chip--bottom">JAVA EDITION · <span data-version>26.3</span></div>
         </div>
       </div>
     </section>
@@ -198,153 +188,60 @@
       <div class="container">
         <div class="section__head reveal">
           <span class="eyebrow">01 / О сервере</span>
-          <h2 class="section__title" id="about-title">Знакомый Minecraft, только живее</h2>
+          <h2 class="section__title" id="about-title">Порядок, быт и живой RP</h2>
           <p class="section__desc">
-            CTAKAH — сервер выживания в формате Vanilla+: привычная ваниль в основе,
-            аккуратные дополнения сверху и лёгкий RP, который добавляет поводы общаться.
+            CTAKAH — ролевой Paper-сервер с упором на «живой» быт и понятную систему порядка.
+            Основа стилистики — Vanilla+ с тактильными деталями: мир реагирует на действия игроков
+            следами, каплями, всплесками, звуками и короткими статус-эффектами.
           </p>
         </div>
 
         <div class="about-grid">
           <article class="about-card reveal">
-            <span class="about-card__tag">Основа</span>
-            <h3>Vanilla+ без перегрузки</h3>
+            <span class="about-card__tag">Стилистика</span>
+            <h3>Служебный RP, но без тяжести</h3>
             <p>
-              Добыча, крафт, фермы, деревушки и исследование мира остаются теми же.
-              Дополнительные механики не заменяют классику, а делают её разнообразнее.
+              Вызовы, протоколы, задержания, штрафы и банк создают ощущение порядка.
+              При этом сервер не перегружен жёстким реализмом — здесь есть место понятным меню,
+              социальным жестам и лёгкой бытовой комедии.
             </p>
           </article>
           <article class="about-card reveal">
-            <span class="about-card__tag">Дополнение</span>
-            <h3>RP по настроению</h3>
+            <span class="about-card__tag">Ощущение</span>
+            <h3>Мир, который реагирует</h3>
             <p>
-              Экономика, роли и профессии дают контекст для сделок и разговоров.
-              Включаться в них можно тогда, когда хочется — никто не заставляет играть «по сценарию».
+              Следы на снегу и песке, мокрые капли после воды, всплески при падении, эффектные снежки
+              и мелкие детали вроде <code>/puk</code> делают сцены живыми, не ломая привычную ваниль.
             </p>
           </article>
         </div>
-
-        <p class="about-note reveal">
-          <strong>Важно:</strong> CTAKAH — не полноценный RPG-проект. Здесь не нужно постоянно
-          отыгрывать персонажа или следовать сложным RP-правилам. Можно просто строить,
-          исследовать и играть с друзьями — а можно постепенно втянуться в жизнь сервера.
-        </p>
       </div>
     </section>
 
-    <!-- ОСОБЕННОСТИ -->
-    <section class="section" id="features" aria-labelledby="features-title">
+    <!-- WIKI / МЕХАНИКИ -->
+    <section class="section" id="wiki" aria-labelledby="wiki-title">
       <div class="container">
-        <div class="section__head reveal">
-          <span class="eyebrow">02 / Особенности</span>
-          <h2 class="section__title" id="features-title">Что делает мир объёмнее</h2>
-          <p class="section__desc">
-            Системы аккуратно встроены в ваниль: они дают больше способов взаимодействовать,
-            но не превращают игру в набор команд и правил.
-          </p>
-        </div>
-
-        <div class="features-grid">
-          <article class="feature reveal">
-            <div class="feature__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9L12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 7.5 12 12l9-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-            </div>
-            <h3>Классическое выживание Vanilla+</h3>
-            <p>Привычный цикл добычи, крафта и строительства. Без навязанного прогресса и лишнего шума.</p>
-          </article>
-
-          <article class="feature reveal">
-            <div class="feature__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M16 6.5a3 3 0 0 1 0 5.5m2 2c2 .9 3 2.4 3 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </div>
-            <h3>Лёгкие RP-механики</h3>
-            <p>Общение, сделки и совместные решения между игроками. Никакой обязательной отыгровки — только по желанию.</p>
-          </article>
-
-          <article class="feature reveal">
-            <div class="feature__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 10h18M7 15h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M7 3v3m10-3v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </div>
-            <h3>Экономика и банк</h3>
-            <p>Собственная валюта, счета и переводы. У товаров появляется цена, а у торговли — понятный повод договариваться.</p>
-          </article>
-
-          <article class="feature reveal">
-            <div class="feature__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 7.8 8 9 4.6-1.2 8-4.5 8-9V6l-8-3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <h3>Роли и профессии</h3>
-            <p>Банкиры, охрана и другие занятия, которые дают повод помогать друг другу и влиять на жизнь сервера.</p>
-          </article>
-
-          <article class="feature reveal">
-            <div class="feature__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.4L20 9.5l-4 3.8.9 5.6L12 16.3 7.1 18.9l.9-5.6-4-3.8 5.4-1.1L12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-            </div>
-            <h3>Уникальные предметы и механики</h3>
-            <p>Дополнительные вещи и системы, которые расширяют обычный Minecraft и сохраняют его узнаваемую атмосферу.</p>
-          </article>
-
-          <article class="feature reveal">
-            <div class="feature__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </div>
-            <h3>Свои истории и события</h3>
-            <p>Открыть лавку, организовать ярмарку или просто собраться компанией — поводы появляются у самих игроков.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- АТМОСФЕРА И СООБЩЕСТВО -->
-    <section class="section section--alt" id="atmosphere" aria-labelledby="atmosphere-title">
-      <div class="container">
-        <div class="section__head reveal">
-          <span class="eyebrow">03 / Атмосфера и сообщество</span>
-          <h2 class="section__title" id="atmosphere-title">Жизнь сервера собирают игроки</h2>
-          <p class="section__desc">
-            У CTAKAH нет жёсткого сценария: мир становится интересным благодаря людям,
-            которые в нём встречаются и придумывают себе занятия.
-          </p>
-        </div>
-
-        <div class="life-grid">
-          <div class="life-item reveal">
-            <span class="life-item__index">01</span>
-            <h3>Строят вместе</h3>
-            <p>От уютной базы до общих городов и дорог — каждая постройка меняет облик мира.</p>
+        <div class="discord-banner reveal">
+          <div class="discord-banner__content">
+            <span class="eyebrow">02 / Wiki</span>
+            <h2 class="section__title" id="wiki-title">Механики и игровой цикл</h2>
+            <p class="section__desc">
+              Порядок и задержания, экономика CTAKAH-Bank, бытовые механики, команды и настройки — всё собрано на отдельной странице.
+            </p>
           </div>
-          <div class="life-item reveal">
-            <span class="life-item__index">02</span>
-            <h3>Торгуют и договариваются</h3>
-            <p>Обмениваются ресурсами, открывают лавки и договариваются о сделках напрямую.</p>
-          </div>
-          <div class="life-item reveal">
-            <span class="life-item__index">03</span>
-            <h3>Общаются</h3>
-            <p>Знакомятся в чате и Discord, собираются в общие компании и просто проводят время вместе.</p>
-          </div>
-          <div class="life-item reveal">
-            <span class="life-item__index">04</span>
-            <h3>Придумывают занятия</h3>
-            <p>Свои события, задания и истории — всё, что хочется сделать вместе с другими.</p>
-          </div>
-        </div>
-
-        <div class="atmosphere-quote reveal">
-          <p>
-            Можно тихо обустраивать ферму и исследовать биомы, а можно открыть дело,
-            нанять охрану и устроить ярмарку. Оба варианта — настоящая жизнь CTAKAH.
-          </p>
+          <a class="btn btn--primary" href="wiki/">
+            <span class="btn__label">Открыть Wiki</span>
+            <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
         </div>
       </div>
     </section>
 
     <!-- ЗБТ -->
-    <section class="section" id="beta" aria-labelledby="beta-title">
+    <section class="section section--alt" id="beta" aria-labelledby="beta-title">
       <div class="container">
         <div class="section__head reveal">
-          <span class="eyebrow">04 / Закрытый бета-тест</span>
+          <span class="eyebrow">03 / Закрытый бета-тест</span>
           <h2 class="section__title" id="beta-title">ЗБТ: заглянуть раньше всех</h2>
           <p class="section__desc">Сейчас сервер проходит закрытое бета-тестирование — до официального старта проверяем механики вместе с первыми игроками.</p>
         </div>
@@ -399,11 +296,11 @@
     </section>
 
     <!-- DISCORD CTA -->
-    <section class="section section--alt" id="discord" aria-labelledby="discord-title">
+    <section class="section" id="discord" aria-labelledby="discord-title">
       <div class="container">
         <div class="discord-banner reveal">
           <div class="discord-banner__content">
-            <span class="eyebrow">05 / Сообщество</span>
+            <span class="eyebrow">04 / Сообщество</span>
             <h2 class="section__title" id="discord-title">Заявка на ЗБТ и общение</h2>
             <p class="section__desc">
               Сейчас идёт закрытый бета-тест: подать заявку можно в Discord-сервере CTAKAH.
@@ -417,8 +314,7 @@
           </a>
         </div>
       </div>
-    </section>
-  </main>
+    </section>  </main>
 
   <footer class="footer">
     <div class="container footer__inner">

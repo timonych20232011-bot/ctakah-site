@@ -1,0 +1,149 @@
+﻿/* Wiki page */
+.wiki-page .uk-topbar__status {
+  padding: 5px 11px;
+  border: 1px solid var(--accent-border);
+  border-radius: 4px;
+  background: var(--accent-soft);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--accent-light);
+}
+
+.wiki-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 44px;
+  align-items: start;
+  margin-top: 10px;
+}
+
+.wiki-doc {
+  min-width: 0;
+  padding-left: 28px;
+  border-left: 1px solid var(--border);
+}
+
+.wiki-section {
+  padding: 28px 0;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 96px;
+}
+
+.wiki-section:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.wiki-section__head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.wiki-section__head h2 {
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.wiki-lead {
+  max-width: 760px;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+
+.wiki-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.wiki-card {
+  padding: 18px 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.wiki-card h3 {
+  font-size: 0.96rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.wiki-card p {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.wiki-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.wiki-item {
+  display: grid;
+  grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
+  gap: 10px 24px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+
+.wiki-item:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.wiki-item h3 {
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.wiki-item p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.wiki-item code,
+.wiki-card code,
+.wiki-lead code {
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface-hover);
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  color: var(--accent-light);
+}
+
+@media (max-width: 980px) {
+  .wiki-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .wiki-doc {
+    padding-left: 16px;
+    border-left: 0;
+  }
+  .wiki-cards {
+    grid-template-columns: 1fr;
+  }
+  .wiki-item {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 620px) {
+  .wiki-section {
+    padding: 22px 0;
+  }
+}

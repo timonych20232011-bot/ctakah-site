@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f9fb">
+  <meta name="description" content="Wiki сервера CTAKAH — механики, игровой цикл, команды и системы сервера.">
+  <title>Wiki — CTAKAH</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('ctakah-theme');
+        const theme = saved === 'dark' || saved === 'light'
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-discord" viewBox="0 0 24 24">
+      <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/>
+    </symbol>
+    <symbol id="icon-uk" viewBox="0 0 24 24">
+      <path d="M5 3h10l4 4v14H5V3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M15 3v4h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M8 11h8M8 15h8M8 18h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <header class="header is-scrolled" id="top">
+    <div class="container header__inner">
+      <a class="brand" href="../index.html" aria-label="CTAKAH — на главную">
+        <img class="brand__mark" src="assets/logo.svg" alt="" width="38" height="38">
+        <span class="brand__text">
+          <span class="brand__name">CTAKAH</span>
+          <span class="brand__tag">VANILLA+ · RP</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="primary-nav" aria-label="Основная навигация">
+        <a class="nav__link" href="../index.html#about">О сервере</a>
+        <a class="nav__link" href="../index.html#beta">ЗБТ</a>
+        <a class="nav__link is-active" href="./" aria-current="page">Wiki</a>
+        <a class="nav__link nav__link--uk" href="../uk/" data-uk-link title="Уголовный кодекс сервера" aria-label="УК — Уголовный кодекс сервера">
+          <svg class="icon" aria-hidden="true"><use href="#icon-uk"/></svg>
+          УК
+        </a>
+        <a class="nav__link nav__link--cta" href="https://discord.gg/BSBQdkywv8" data-discord-link target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#icon-discord"/></svg>
+          Discord
+        </a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Включить тёмную тему" aria-pressed="false" title="Сменить тему">
+          <svg class="icon theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg class="icon theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.2a7.8 7.8 0 1 0 6.3 10.8 7 7 0 0 1-6.3-10.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="primary-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="uk-page wiki-page" id="wiki-top">
+    <div class="container">
+      <div class="uk-topbar">
+        <a class="uk-back" href="../index.html">
+          <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7 7 17M16 8H7v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          На главную
+        </a>
+        <span class="uk-topbar__status">Wiki сервера</span>
+      </div>
+
+      <header class="uk-masthead wiki-masthead">
+        <p class="uk-masthead__eyebrow">Справочник · CTAKAH</p>
+        <h1>Wiki CTAKAH</h1>
+        <p class="uk-masthead__subtitle">Механики, игровой цикл и команды сервера — коротко и по делу.</p>
+      </header>
+
+      <div class="uk-notice" role="note">
+        <span class="uk-notice__pixel" aria-hidden="true"></span>
+        <p>CTAKAH — ролевой Paper-сервер с упором на «живой» быт и понятную систему порядка. Основа — Vanilla+ с тактильными деталями и служебной RP-логикой: охрана, задержания, тюрьма, штрафы и банк.</p>
+      </div>
+
+      <div class="wiki-layout">
+        <aside class="uk-toc wiki-toc" aria-label="Разделы wiki">
+          <p class="uk-toc__title">Разделы</p>
+          <div class="uk-toc__list">
+            <div class="uk-toc__group"><a class="uk-toc__link" href="#wiki-style"><span class="uk-toc__num">01</span><span class="uk-toc__label">Стилистика</span></a></div>
+            <div class="uk-toc__group"><a class="uk-toc__link" href="#wiki-order"><span class="uk-toc__num">02</span><span class="uk-toc__label">Порядок и задержание</span></a></div>
+            <div class="uk-toc__group"><a class="uk-toc__link" href="#wiki-bank"><span class="uk-toc__num">03</span><span class="uk-toc__label">Экономика и банк</span></a></div>
+            <div class="uk-toc__group"><a class="uk-toc__link" href="#wiki-life"><span class="uk-toc__num">04</span><span class="uk-toc__label">Быт и социалка</span></a></div>
+            <div class="uk-toc__group"><a class="uk-toc__link" href="#wiki-ui"><span class="uk-toc__num">05</span><span class="uk-toc__label">Интерфейс и настройка</span></a></div>
+          </div>
+        </aside>
+
+        <div class="uk-document wiki-doc">
+
+          <section class="wiki-section" id="wiki-style">
+            <div class="wiki-section__head">
+              <span class="uk-kicker">01</span>
+              <h2>Стилистика</h2>
+            </div>
+            <p class="wiki-lead">Стиль CTAKAH — это сочетание служебного roleplay и лёгкой бытовой комедии.</p>
+            <div class="wiki-cards">
+              <article class="wiki-card">
+                <h3>Порядок</h3>
+                <p>Вызовы, протоколы, задержания, штрафы, банковские операции — сервер создаёт ощущение понятной служебной системы.</p>
+              </article>
+              <article class="wiki-card">
+                <h3>Живой быт</h3>
+                <p>Мир реагирует на действия: следы, капли, всплески, звуки и короткие статус-эффекты делают сцены физичными.</p>
+              </article>
+              <article class="wiki-card">
+                <h3>Лёгкость</h3>
+                <p>Без «жёсткого реализма»: дружелюбные жесты, понятные меню и мелочи вроде <code>/puk</code> или эффектных снежков.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="wiki-section" id="wiki-order">
+            <div class="wiki-section__head">
+              <span class="uk-kicker">02</span>
+              <h2>Порядок и задержание</h2>
+            </div>
+            <div class="wiki-list">
+              <article class="wiki-item">
+                <h3>Вызов гвардии</h3>
+                <p>Игроки могут вызвать гвардейцев через <code>/112 &lt;ник нарушителя&gt; &lt;причина&gt;</code> (с кулдауном и ограничением активных вызовов).</p>
+              </article>
+              <article class="wiki-item">
+                <h3>Снаряжение гвардии</h3>
+                <p>Шокер и дубинка оглушают цель; оглушённый теряет мобильность, получает слепоту/замедление и переходит в состояние «ползком».</p>
+              </article>
+              <article class="wiki-item">
+                <h3>Наручники и стяжки</h3>
+                <p>Задержанного можно связать и вести за собой. Если заключённый уходит дальше 25 блоков от того, кто его ведёт, наручники/стяжка рвутся.</p>
+              </article>
+              <article class="wiki-item">
+                <h3>Тюрьма</h3>
+                <p>Для заключённых предусмотрено управление камерами и сроками через <code>/prison</code>.</p>
+              </article>
+              <article class="wiki-item">
+                <h3>Штрафы</h3>
+                <p>Нарушения оформляются штрафом через <code>/fine</code>, который потом отображается и погашается через банковскую систему.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="wiki-section" id="wiki-bank">
+            <div class="wiki-section__head">
+              <span class="uk-kicker">03</span>
+              <h2>Экономика и банк (CTAKAH-Bank)</h2>
+            </div>
+            <div class="wiki-list">
+              <article class="wiki-item">
+                <h3>Валюта — АР</h3>
+                <p>Валюта — алмазная руда (АР), банковские счета привязаны к ней.</p>
+              </article>
+              <article class="wiki-item">
+                <h3>Банковские операции</h3>
+                <p>Открыть счёт, пополнить/снять, перевести, посмотреть историю, оплатить штраф.</p>
+              </article>
+              <article class="wiki-item">
+                <h3>Банковская точка</h3>
+                <p>Администратор задаёт точку банка (<code>/setbank</code>); обычный игрок в радиусе 25 блоков может нажать «Вызвать банкира» в меню банка.</p>
+              </article>
+              <article class="wiki-item">
+                <h3>Штрафы в интерфейсе</h3>
+                <p>В деталях счёта есть раздел неоплаченных штрафов (для банкира — с оплатой, для игрока — просмотр).</p>
+              </article>
+              <article class="wiki-item">
+                <h3>Переводы</h3>
+                <p>Быстрый перевод между игроками через <code>/pay</code>.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="wiki-section" id="wiki-life">
+            <div class="wiki-section__head">
+              <span class="uk-kicker">04</span>
+              <h2>Бытовые и социальные механики</h2>
+            </div>
+            <div class="wiki-list">
+              <article class="wiki-item">
+                <h3>Передача предметов</h3>
+                <p>Двусторонняя передача по <code>Shift+ПКМ</code> с подтверждением/таймаутом на близкой дистанции (3 блока) — удобно для ролевых обменов без «бросания на землю».</p>
+              </article>
+              <article class="wiki-item">
+                <h3>Лупа</h3>
+                <p>Инструмент для проверки истории блока через CoreProtect — усиливает следственно-расследовательскую часть.</p>
+              </article>
+              <article class="wiki-item">
+                <h3>Следы и окружение</h3>
+                <p>Игроки оставляют следы на подходящих поверхностях (снег, песок, грязь, трава); мокрый игрок после воды некоторое время капает и оставляет мокрые следы на твёрдых блоках.</p>
+              </article>
+              <article class="wiki-item">
+                <h3>Вода и падения</h3>
+                <p>Падение в воду даёт настраиваемые всплески/частицы/звук в зависимости от высоты.</p>
+              </article>
+              <article class="wiki-item">
+                <h3>Снежки</h3>
+                <p>Кастомные снежки изготавливаются через отдельное взаимодействие и при попадании дают слепоту/замедление.</p>
+              </article>
+              <article class="wiki-item">
+                <h3>Мелкий юмор</h3>
+                <p>Команда <code>/puk</code> издаёт комичный звук и облачко частиц — разбавляет суровую «служебную» сторону.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="wiki-section" id="wiki-ui">
+            <div class="wiki-section__head">
+              <span class="uk-kicker">05</span>
+              <h2>Интерфейс и настройка</h2>
+            </div>
+            <div class="wiki-list">
+              <article class="wiki-item">
+                <h3><code>/mci</code></h3>
+                <p>Меню кастомных предметов (шокер, дубинка, наручники, стяжки, лупа, невидимые рамки, гравитационная пушка и др.).</p>
+              </article>
+              <article class="wiki-item">
+                <h3><code>/settings</code></h3>
+                <p>Личные настройки игрока (вкл/выкл визуальных и игровых опций, с мгновенным применением).</p>
+              </article>
+              <article class="wiki-item">
+                <h3><code>/adminsettings</code></h3>
+                <p>Админ-меню: доступ в Ад/Энд и персональные ауры администратора (отталкивание/подсветка).</p>
+              </article>
+              <article class="wiki-item">
+                <h3>Счётчик дней</h3>
+                <p>Показывается в action bar (режимы отображения настраиваются).</p>
+              </article>
+              <article class="wiki-item">
+                <h3>Ресурс-пак</h3>
+                <p>Визуальные элементы поддерживаются отдельным ресурс-паком <strong>CTAKAH-Resource-Pack-26.3</strong>.</p>
+              </article>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="brand brand--small" href="../index.html">
+        <img class="brand__mark" src="assets/logo.svg" alt="" width="30" height="30">
+        <span class="brand__name">CTAKAH</span>
+      </a>
+      <p class="footer__note">Не является официальным продуктом Mojang Studios или Microsoft.</p>
+      <p class="footer__copy">© <span data-year>2026</span> CTAKAH</p>
+    </div>
+  </footer>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/main.js"></script>
+</body>
+</html>
