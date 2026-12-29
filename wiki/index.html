@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f7f9fb">
-  <meta name="description" content="Wiki сервера CTAKAH — механики, игровой цикл, команды и системы сервера.">
+  <meta name="description" content="Wiki сервера CTAKAH — кастомные механики и фишки, доступные обычным игрокам.">
   <title>Wiki — CTAKAH</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <script>
@@ -71,6 +71,7 @@
       </div>
     </div>
   </header>
+
   <main class="uk-page wiki-page" id="wiki-top">
     <div class="container">
       <div class="uk-topbar">
@@ -78,172 +79,147 @@
           <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7 7 17M16 8H7v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           На главную
         </a>
-        <span class="uk-topbar__status">Wiki сервера</span>
+        <span class="uk-topbar__status">Wiki для игроков</span>
       </div>
 
       <header class="uk-masthead wiki-masthead">
         <p class="uk-masthead__eyebrow">Справочник · CTAKAH</p>
         <h1>Wiki CTAKAH</h1>
-        <p class="uk-masthead__subtitle">Механики, игровой цикл и команды сервера — коротко и по делу.</p>
+        <p class="uk-masthead__subtitle">Кастомные механики и фишки, которые доступны обычным игрокам.</p>
       </header>
 
       <div class="uk-notice" role="note">
         <span class="uk-notice__pixel" aria-hidden="true"></span>
-        <p>CTAKAH — ролевой Paper-сервер с упором на «живой» быт и понятную систему порядка. Основа — Vanilla+ с тактильными деталями и служебной RP-логикой: охрана, задержания, тюрьма, штрафы и банк.</p>
+        <p>Здесь собраны только игрокские возможности: что можно делать самому, что увидеть в мире и какие привычные вещи на CTAKAH работают по-своему.</p>
       </div>
 
       <div class="wiki-layout">
         <aside class="uk-toc wiki-toc" aria-label="Разделы wiki">
           <p class="uk-toc__title">Разделы</p>
           <div class="uk-toc__list">
-            <div class="uk-toc__group"><a class="uk-toc__link" href="#wiki-style"><span class="uk-toc__num">01</span><span class="uk-toc__label">Стилистика</span></a></div>
-            <div class="uk-toc__group"><a class="uk-toc__link" href="#wiki-order"><span class="uk-toc__num">02</span><span class="uk-toc__label">Порядок и задержание</span></a></div>
-            <div class="uk-toc__group"><a class="uk-toc__link" href="#wiki-bank"><span class="uk-toc__num">03</span><span class="uk-toc__label">Экономика и банк</span></a></div>
-            <div class="uk-toc__group"><a class="uk-toc__link" href="#wiki-life"><span class="uk-toc__num">04</span><span class="uk-toc__label">Быт и социалка</span></a></div>
-            <div class="uk-toc__group"><a class="uk-toc__link" href="#wiki-ui"><span class="uk-toc__num">05</span><span class="uk-toc__label">Интерфейс и настройка</span></a></div>
+            <div class="uk-toc__group"><a class="uk-toc__link" href="#wiki-order"><span class="uk-toc__num">01</span><span class="uk-toc__label">Порядок и вызов гвардии</span></a></div>
+            <div class="uk-toc__group"><a class="uk-toc__link" href="#wiki-bank"><span class="uk-toc__num">02</span><span class="uk-toc__label">Банк и АР</span></a></div>
+            <div class="uk-toc__group"><a class="uk-toc__link" href="#wiki-interact"><span class="uk-toc__num">03</span><span class="uk-toc__label">Взаимодействия</span></a></div>
+            <div class="uk-toc__group"><a class="uk-toc__link" href="#wiki-world"><span class="uk-toc__num">04</span><span class="uk-toc__label">Живой мир</span></a></div>
+            <div class="uk-toc__group"><a class="uk-toc__link" href="#wiki-fun"><span class="uk-toc__num">05</span><span class="uk-toc__label">Мелочи и приколы</span></a></div>
           </div>
         </aside>
 
         <div class="uk-document wiki-doc">
 
-          <section class="wiki-section" id="wiki-style">
-            <div class="wiki-section__head">
-              <span class="uk-kicker">01</span>
-              <h2>Стилистика</h2>
-            </div>
-            <p class="wiki-lead">Стиль CTAKAH — это сочетание служебного roleplay и лёгкой бытовой комедии.</p>
-            <div class="wiki-cards">
-              <article class="wiki-card">
-                <h3>Порядок</h3>
-                <p>Вызовы, протоколы, задержания, штрафы, банковские операции — сервер создаёт ощущение понятной служебной системы.</p>
-              </article>
-              <article class="wiki-card">
-                <h3>Живой быт</h3>
-                <p>Мир реагирует на действия: следы, капли, всплески, звуки и короткие статус-эффекты делают сцены физичными.</p>
-              </article>
-              <article class="wiki-card">
-                <h3>Лёгкость</h3>
-                <p>Без «жёсткого реализма»: дружелюбные жесты, понятные меню и мелочи вроде <code>/puk</code> или эффектных снежков.</p>
-              </article>
-            </div>
-          </section>
-
           <section class="wiki-section" id="wiki-order">
             <div class="wiki-section__head">
-              <span class="uk-kicker">02</span>
-              <h2>Порядок и задержание</h2>
+              <span class="uk-kicker">01</span>
+              <h2>Порядок и вызов гвардии</h2>
             </div>
             <div class="wiki-list">
               <article class="wiki-item">
                 <h3>Вызов гвардии</h3>
-                <p>Игроки могут вызвать гвардейцев через <code>/112 &lt;ник нарушителя&gt; &lt;причина&gt;</code> (с кулдауном и ограничением активных вызовов).</p>
+                <p>Если рядом нарушитель, можно вызвать гвардейцев командой <code>/112 &lt;ник нарушителя&gt; &lt;причина&gt;</code>. У вызова есть кулдаун и лимит активных обращений.</p>
               </article>
               <article class="wiki-item">
-                <h3>Снаряжение гвардии</h3>
-                <p>Шокер и дубинка оглушают цель; оглушённый теряет мобильность, получает слепоту/замедление и переходит в состояние «ползком».</p>
+                <h3>Задержание</h3>
+                <p>При задержании цель могут оглушить: на время пропадает мобильность, появляются слепота и замедление, а персонаж переходит в состояние «ползком».</p>
               </article>
               <article class="wiki-item">
                 <h3>Наручники и стяжки</h3>
-                <p>Задержанного можно связать и вести за собой. Если заключённый уходит дальше 25 блоков от того, кто его ведёт, наручники/стяжка рвутся.</p>
-              </article>
-              <article class="wiki-item">
-                <h3>Тюрьма</h3>
-                <p>Для заключённых предусмотрено управление камерами и сроками через <code>/prison</code>.</p>
+                <p>Задержанного можно связать и вести за собой. Если уйти дальше 25 блоков от того, кто ведёт, наручники или стяжка рвутся.</p>
               </article>
               <article class="wiki-item">
                 <h3>Штрафы</h3>
-                <p>Нарушения оформляются штрафом через <code>/fine</code>, который потом отображается и погашается через банковскую систему.</p>
+                <p>Если вам выписали штраф, он появится в банковском интерфейсе — там же его можно посмотреть и оплатить.</p>
               </article>
             </div>
           </section>
 
           <section class="wiki-section" id="wiki-bank">
             <div class="wiki-section__head">
-              <span class="uk-kicker">03</span>
-              <h2>Экономика и банк (CTAKAH-Bank)</h2>
+              <span class="uk-kicker">02</span>
+              <h2>Банк и АР</h2>
             </div>
             <div class="wiki-list">
               <article class="wiki-item">
-                <h3>Валюта — АР</h3>
-                <p>Валюта — алмазная руда (АР), банковские счета привязаны к ней.</p>
+                <h3>Валюта</h3>
+                <p>Основная валюта сервера — алмазная руда (<strong>АР</strong>). Банковские счета привязаны к ней.</p>
               </article>
               <article class="wiki-item">
-                <h3>Банковские операции</h3>
-                <p>Открыть счёт, пополнить/снять, перевести, посмотреть историю, оплатить штраф.</p>
+                <h3>Что можно делать в банке</h3>
+                <p>Открыть счёт, пополнить или снять АР, перевести деньги, посмотреть историю операций и оплатить штраф.</p>
               </article>
               <article class="wiki-item">
-                <h3>Банковская точка</h3>
-                <p>Администратор задаёт точку банка (<code>/setbank</code>); обычный игрок в радиусе 25 блоков может нажать «Вызвать банкира» в меню банка.</p>
+                <h3>Вызвать банкира</h3>
+                <p>Если вы находитесь в радиусе 25 блоков от банковской точки, в меню банка можно нажать «Вызвать банкира».</p>
               </article>
               <article class="wiki-item">
-                <h3>Штрафы в интерфейсе</h3>
-                <p>В деталях счёта есть раздел неоплаченных штрафов (для банкира — с оплатой, для игрока — просмотр).</p>
-              </article>
-              <article class="wiki-item">
-                <h3>Переводы</h3>
-                <p>Быстрый перевод между игроками через <code>/pay</code>.</p>
+                <h3>Быстрый перевод</h3>
+                <p>Для перевода игроку можно использовать команду <code>/pay</code>.</p>
               </article>
             </div>
           </section>
 
-          <section class="wiki-section" id="wiki-life">
+          <section class="wiki-section" id="wiki-interact">
             <div class="wiki-section__head">
-              <span class="uk-kicker">04</span>
-              <h2>Бытовые и социальные механики</h2>
+              <span class="uk-kicker">03</span>
+              <h2>Взаимодействия</h2>
             </div>
             <div class="wiki-list">
               <article class="wiki-item">
                 <h3>Передача предметов</h3>
-                <p>Двусторонняя передача по <code>Shift+ПКМ</code> с подтверждением/таймаутом на близкой дистанции (3 блока) — удобно для ролевых обменов без «бросания на землю».</p>
+                <p>Предметы можно передать напрямую через <code>Shift+ПКМ</code> по игроку. Передача двусторонняя, с подтверждением и таймаутом, работает на близкой дистанции (3 блока) — без броска на землю.</p>
               </article>
               <article class="wiki-item">
                 <h3>Лупа</h3>
-                <p>Инструмент для проверки истории блока через CoreProtect — усиливает следственно-расследовательскую часть.</p>
-              </article>
-              <article class="wiki-item">
-                <h3>Следы и окружение</h3>
-                <p>Игроки оставляют следы на подходящих поверхностях (снег, песок, грязь, трава); мокрый игрок после воды некоторое время капает и оставляет мокрые следы на твёрдых блоках.</p>
-              </article>
-              <article class="wiki-item">
-                <h3>Вода и падения</h3>
-                <p>Падение в воду даёт настраиваемые всплески/частицы/звук в зависимости от высоты.</p>
+                <p>Лупа позволяет проверить историю блока. Это удобный инструмент для расследований и бытовых RP-ситуаций.</p>
               </article>
               <article class="wiki-item">
                 <h3>Снежки</h3>
-                <p>Кастомные снежки изготавливаются через отдельное взаимодействие и при попадании дают слепоту/замедление.</p>
-              </article>
-              <article class="wiki-item">
-                <h3>Мелкий юмор</h3>
-                <p>Команда <code>/puk</code> издаёт комичный звук и облачко частиц — разбавляет суровую «служебную» сторону.</p>
+                <p>На сервере есть кастомные снежки. При попадании они дают слепоту и замедление — эффектный, но игровой способ подшутить или устроить сцену.</p>
               </article>
             </div>
           </section>
 
-          <section class="wiki-section" id="wiki-ui">
+          <section class="wiki-section" id="wiki-world">
             <div class="wiki-section__head">
-              <span class="uk-kicker">05</span>
-              <h2>Интерфейс и настройка</h2>
+              <span class="uk-kicker">04</span>
+              <h2>Живой мир</h2>
             </div>
             <div class="wiki-list">
               <article class="wiki-item">
-                <h3><code>/mci</code></h3>
-                <p>Меню кастомных предметов (шокер, дубинка, наручники, стяжки, лупа, невидимые рамки, гравитационная пушка и др.).</p>
+                <h3>Следы</h3>
+                <p>Игроки оставляют следы на подходящих поверхностях: снегу, песке, грязи, траве. По ним можно понять, где кто-то проходил.</p>
+              </article>
+              <article class="wiki-item">
+                <h3>Мокрые следы</h3>
+                <p>После воды персонаж некоторое время остаётся мокрым: капает и оставляет мокрые следы на твёрдых блоках.</p>
+              </article>
+              <article class="wiki-item">
+                <h3>Падение в воду</h3>
+                <p>Прыжок или падение в воду даёт всплески, частицы и звук — сила зависит от высоты.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="wiki-section" id="wiki-fun">
+            <div class="wiki-section__head">
+              <span class="uk-kicker">05</span>
+              <h2>Мелочи и приколы</h2>
+            </div>
+            <div class="wiki-list">
+              <article class="wiki-item">
+                <h3><code>/puk</code></h3>
+                <p>Команда издаёт комичный звук и облачко частиц. Маленькая бытовая шутка, которая разбавляет серьёзные сцены.</p>
               </article>
               <article class="wiki-item">
                 <h3><code>/settings</code></h3>
-                <p>Личные настройки игрока (вкл/выкл визуальных и игровых опций, с мгновенным применением).</p>
-              </article>
-              <article class="wiki-item">
-                <h3><code>/adminsettings</code></h3>
-                <p>Админ-меню: доступ в Ад/Энд и персональные ауры администратора (отталкивание/подсветка).</p>
+                <p>Личные настройки: можно включать и выключать визуальные и игровые опции под себя, изменения применяются сразу.</p>
               </article>
               <article class="wiki-item">
                 <h3>Счётчик дней</h3>
-                <p>Показывается в action bar (режимы отображения настраиваются).</p>
+                <p>Счётчик дней отображается в action bar. Режим показа можно настроить.</p>
               </article>
               <article class="wiki-item">
                 <h3>Ресурс-пак</h3>
-                <p>Визуальные элементы поддерживаются отдельным ресурс-паком <strong>CTAKAH-Resource-Pack-26.3</strong>.</p>
+                <p>Визуальные элементы сервера поддерживаются ресурс-паком <strong>CTAKAH-Resource-Pack-26.3</strong>.</p>
               </article>
             </div>
           </section>
