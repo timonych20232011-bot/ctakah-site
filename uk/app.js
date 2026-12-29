@@ -89,7 +89,19 @@
    * Содержание (компактная боковая навигация по разделам)
    * --------------------------------------------------------- */
   const renderToc = () => {
-    tocList.innerHTML = data.categories
+    const tiers = data.territoryTiers;
+    const tiersGroup = tiers ? `
+          <div class="uk-toc__group" data-toc-group="uk-tiers">
+            <a class="uk-toc__link" href="#uk-tiers" data-toc="uk-tiers">
+              <span class="uk-toc__num">Положение</span>
+              <span class="uk-toc__label">${escapeHtml(tiers.title)}</span>
+            </a>
+            <div class="uk-toc__chapters" aria-label="Тиры территории">
+              ${(tiers.tiers || []).map((tier) => `<a class="uk-toc__chapter" href="#${escapeHtml(tier.id)}" data-toc-chapter="${escapeHtml(tier.id)}" title="${escapeHtml(tier.name)}">${escapeHtml(tier.name.replace('ТИР ', ''))}</a>`).join('')}
+            </div>
+          </div>` : '';
+
+    tocList.innerHTML = tiersGroup + data.categories
       .map((cat) => {
         const chapterRefs = cat.chapters
           .map((chapter) =>
@@ -155,6 +167,80 @@
               </div>`)
             .join('')}
         </dl>
+      </section>`;
+  };
+
+  const tierHaystack = (tiers) => {
+    if (!tiers) return '';
+    return [
+      tiers.title, tiers.intro,
+      ...(tiers.purpose || []),
+      ...(tiers.signRules || []).flatMap((r) => [r.label, r.text]),
+      ...(tiers.tiers || []).flatMap((t) => [t.name, t.short, t.summary, t.canEnter, t.needPermission, ...(t.allowed||[]), ...(t.needConsent||[]), ...(t.forbidden||[]), t.disputes]),
+      ...(tiers.examples || []).flatMap((e) => [e.title, e.text]),
+      tiers.note,
+    ].join(' ').toLocaleLowerCase('ru');
+  };
+
+  const renderTerritoryTiers = (query) => {
+    const tiers = data.territoryTiers;
+    if (!tiers) return '';
+    return `
+      <section class="uk-category uk-tiers" id="uk-tiers" data-tiers data-category data-search="${escapeHtml(tierHaystack(tiers))}">
+        <header class="uk-category__head">
+          <span class="uk-category__num">Положение</span>
+          <h2>${highlight(tiers.title, query)}</h2>
+        </header>
+
+        <div class="uk-tiers__intro">
+          <p>${highlight(tiers.intro, query)}</p>
+          <ul class="uk-inline-list uk-tiers__purpose">
+            ${(tiers.purpose || []).map((item) => `<li>${highlight(item, query)}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="uk-tiers__grid">
+          ${(tiers.tiers || []).map((tier) => `
+            <article class="uk-tier" id="${escapeHtml(tier.id)}" data-tier>
+              <div class="uk-tier__head">
+                <span class="uk-tier__badge">${highlight(tier.name, query)}</span>
+                <div>
+                  <h3>${highlight(tier.short, query)}</h3>
+                  <p>${highlight(tier.summary, query)}</p>
+                </div>
+              </div>
+              <dl class="uk-tier__rows">
+                <div><dt>Кто может находиться</dt><dd>${highlight(tier.canEnter, query)}</dd></div>
+                <div><dt>Разрешение владельца</dt><dd>${highlight(tier.needPermission, query)}</dd></div>
+                <div><dt>Допускается без разрешения</dt><dd>${renderBulletList(tier.allowed || [], query)}</dd></div>
+                <div><dt>Требуется согласие</dt><dd>${renderBulletList(tier.needConsent || [], query)}</dd></div>
+                <div><dt>Запрещено</dt><dd>${renderBulletList(tier.forbidden || [], query)}</dd></div>
+                <div><dt>Спорные ситуации</dt><dd>${highlight(tier.disputes, query)}</dd></div>
+              </dl>
+            </article>`).join('')}
+        </div>
+
+        <section class="uk-tiers__subsection" id="uk-tiers-signs">
+          <div class="uk-section-head">
+            <span class="uk-kicker">Таблички</span>
+            <h3>Как работают обозначения</h3>
+          </div>
+          <dl class="uk-tiers__signs">
+            ${(tiers.signRules || []).map((r) => `<div><dt>${highlight(r.label, query)}</dt><dd>${highlight(r.text, query)}</dd></div>`).join('')}
+          </dl>
+        </section>
+
+        <section class="uk-tiers__subsection" id="uk-tiers-examples">
+          <div class="uk-section-head">
+            <span class="uk-kicker">Примеры</span>
+            <h3>Практические ситуации</h3>
+          </div>
+          <div class="uk-tiers__examples">
+            ${(tiers.examples || []).map((ex) => `<article class="uk-tier-example"><h4>${highlight(ex.title, query)}</h4><p>${highlight(ex.text, query)}</p></article>`).join('')}
+          </div>
+        </section>
+
+        <p class="uk-tiers__note"><strong>Примечание.</strong> ${highlight(tiers.note, query)}</p>
       </section>`;
   };
 
@@ -227,6 +313,7 @@
 
   const renderContent = (query = '') => {
     const intro = query ? '' : renderPreamble(query) + renderSanctions(query);
+    const tiersHtml = renderTerritoryTiers(query);
 
     const sectionsHtml = data.categories
       .map((cat) => {
@@ -274,7 +361,7 @@
       })
       .join('');
 
-    content.innerHTML = intro + `<div class="uk-sections">${sectionsHtml}</div>`;
+    content.innerHTML = intro + tiersHtml + `<div class="uk-sections">${sectionsHtml}</div>`;
 
     content.querySelectorAll('[data-toggle]').forEach((button) => {
       button.addEventListener('click', () => {
@@ -333,10 +420,25 @@
     });
 
     content.querySelectorAll('[data-category]').forEach((category) => {
+      if (category.hasAttribute('data-tiers')) {
+        const hay = (category.dataset.search || '').toLocaleLowerCase('ru');
+        const match = !hasQuery || hay.includes(query);
+        category.hidden = !match;
+        return;
+      }
       category.hidden = category.querySelector('[data-chapter]:not([hidden])') === null;
     });
 
+    const tiersSection = content.querySelector('[data-tiers]');
+    const tiersHidden = !tiersSection || tiersSection.hidden;
+    tocList.querySelectorAll('[data-toc-chapter="tir-1"], [data-toc-chapter="tir-2"]').forEach((link) => {
+      link.classList.toggle('is-dimmed', tiersHidden);
+    });
+    const tiersGroup = tocList.querySelector('[data-toc-group="uk-tiers"]');
+    if (tiersGroup) tiersGroup.hidden = tiersHidden && hasQuery;
+
     tocList.querySelectorAll('.uk-toc__group').forEach((group) => {
+      if (group.dataset.tocGroup === 'uk-tiers') return;
       group.hidden = group.querySelector('.uk-toc__chapter:not(.is-dimmed)') === null;
     });
 
