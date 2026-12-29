@@ -989,3 +989,26 @@ mark {
     gap: 4px;
   }
 }
+
+/* penalty principle / scale */
+.uk-tiers__how { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); }
+.uk-tiers__how-title { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 8px; }
+.uk-tiers__intro-text { font-size: 0.92rem; line-height: 1.75; color: var(--text-muted); max-width: 860px; }
+.uk-tiers__factors { margin-top: 12px; }
+.uk-tier-scale { margin-top: 16px; border-top: 1px solid var(--border); }
+.uk-tier-scale__row { display: grid; grid-template-columns: 72px minmax(120px, 220px) minmax(0,1fr); gap: 10px 16px; padding: 10px 0; border-bottom: 1px solid var(--border); align-items: start; }
+.uk-tier-scale__tier { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; }
+.uk-tier-scale__label { font-size: 0.86rem; font-weight: 600; color: var(--text); }
+.uk-tier-scale__rule { font-size: 0.85rem; line-height: 1.65; color: var(--text-muted); }
+
+.uk-part__tiers { margin-top: 10px; }
+.uk-tier-punishments { margin: 8px 0 0; border-top: 1px dashed var(--border); }
+.uk-tier-punishments > div { display: grid; grid-template-columns: 64px minmax(0,1fr); gap: 8px 14px; padding: 7px 0; border-bottom: 1px dashed var(--border); }
+.uk-tier-punishments > div:last-child { border-bottom: 0; }
+.uk-tier-punishments dt { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--accent); }
+.uk-tier-punishments dd { margin: 0; font-size: 0.84rem; line-height: 1.6; color: var(--text-muted); }
+
+@media (max-width: 700px) {
+  .uk-tier-scale__row { grid-template-columns: 1fr; gap: 2px; }
+  .uk-tier-punishments > div { grid-template-columns: 1fr; gap: 2px; }
+}

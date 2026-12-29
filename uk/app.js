@@ -172,11 +172,14 @@
 
   const tierHaystack = (tiers) => {
     if (!tiers) return '';
+    const pp = tiers.penaltyPrinciple || {};
     return [
       tiers.title, tiers.intro,
       ...(tiers.purpose || []),
+      ...(tiers.howToIdentify || []),
       ...(tiers.signRules || []).flatMap((r) => [r.label, r.text]),
-      ...(tiers.tiers || []).flatMap((t) => [t.name, t.short, t.summary, t.canEnter, t.needPermission, ...(t.allowed||[]), ...(t.needConsent||[]), ...(t.forbidden||[]), t.disputes]),
+      ...(tiers.tiers || []).flatMap((t) => [t.name, t.short, t.summary, t.canEnter, t.needPermission, ...(t.allowed||[]), ...(t.needConsent||[]), ...(t.forbidden||[]), t.disputes, t.penaltyNote || '']),
+      pp.title, pp.text, ...(pp.factors || []), ...(pp.scale || []).flatMap((s) => [s.tier, s.label, s.rule]),
       ...(tiers.examples || []).flatMap((e) => [e.title, e.text]),
       tiers.note,
     ].join(' ').toLocaleLowerCase('ru');
@@ -197,6 +200,13 @@
           <ul class="uk-inline-list uk-tiers__purpose">
             ${(tiers.purpose || []).map((item) => `<li>${highlight(item, query)}</li>`).join('')}
           </ul>
+          ${(tiers.howToIdentify && tiers.howToIdentify.length) ? `
+          <div class="uk-tiers__how">
+            <p class="uk-tiers__how-title">Как определить тир территории</p>
+            <ul class="uk-inline-list">
+              ${(tiers.howToIdentify || []).map((item) => `<li>${highlight(item, query)}</li>`).join('')}
+            </ul>
+          </div>` : ''}
         </div>
 
         <div class="uk-tiers__grid">
@@ -216,9 +226,29 @@
                 <div><dt>Требуется согласие</dt><dd>${renderBulletList(tier.needConsent || [], query)}</dd></div>
                 <div><dt>Запрещено</dt><dd>${renderBulletList(tier.forbidden || [], query)}</dd></div>
                 <div><dt>Спорные ситуации</dt><dd>${highlight(tier.disputes, query)}</dd></div>
+                ${tier.penaltyNote ? `<div><dt>Ответственность</dt><dd>${highlight(tier.penaltyNote, query)}</dd></div>` : ''}
               </dl>
             </article>`).join('')}
         </div>
+
+        <section class="uk-tiers__subsection" id="uk-tiers-penalty">
+          <div class="uk-section-head">
+            <span class="uk-kicker">Наказание</span>
+            <h3>${highlight((tiers.penaltyPrinciple || {}).title || 'Влияние тира на наказание', query)}</h3>
+          </div>
+          <p class="uk-tiers__intro-text">${highlight((tiers.penaltyPrinciple || {}).text || '', query)}</p>
+          <ul class="uk-inline-list uk-tiers__factors">
+            ${(((tiers.penaltyPrinciple || {}).factors) || []).map((item) => `<li>${highlight(item, query)}</li>`).join('')}
+          </ul>
+          <div class="uk-tier-scale" aria-label="Сравнение ответственности по тирам">
+            ${(((tiers.penaltyPrinciple || {}).scale) || []).map((row) => `
+              <div class="uk-tier-scale__row">
+                <span class="uk-tier-scale__tier">${highlight(row.tier, query)}</span>
+                <span class="uk-tier-scale__label">${highlight(row.label, query)}</span>
+                <span class="uk-tier-scale__rule">${highlight(row.rule, query)}</span>
+              </div>`).join('')}
+          </div>
+        </section>
 
         <section class="uk-tiers__subsection" id="uk-tiers-signs">
           <div class="uk-section-head">
@@ -265,15 +295,25 @@
           })
           .join('');
 
+        const tierPunishments = (part.tierPunishments && part.tierPunishments.length)
+          ? `
+              <div class="uk-part__tiers">
+                <p class="uk-part__punishment"><span class="uk-part__punishment-label">Наказание по тирам</span> ${part.punishment ? highlight(part.punishment, query) : ''}</p>
+                <dl class="uk-tier-punishments">
+                  ${part.tierPunishments.map((tp) => `<div><dt>${highlight(tp.tier, query)}</dt><dd>${highlight(tp.text, query)}</dd></div>`).join('')}
+                </dl>
+              </div>`
+          : (part.punishment ? `
+              <p class="uk-part__punishment">
+                <span class="uk-part__punishment-label">Наказание</span>
+                ${highlight(part.punishment, query)}
+              </p>` : '');
+
         return `
           <div class="uk-part">
             <span class="uk-part__label">${highlight(part.label, query)}</span>
             <ol class="uk-points">${points}</ol>
-            ${part.punishment ? `
-              <p class="uk-part__punishment">
-                <span class="uk-part__punishment-label">Наказание</span>
-                ${highlight(part.punishment, query)}
-              </p>` : ''}
+            ${tierPunishments}
           </div>`;
       })
       .join('');
@@ -431,7 +471,7 @@
 
     const tiersSection = content.querySelector('[data-tiers]');
     const tiersHidden = !tiersSection || tiersSection.hidden;
-    tocList.querySelectorAll('[data-toc-chapter="tir-1"], [data-toc-chapter="tir-2"]').forEach((link) => {
+    tocList.querySelectorAll('[data-toc-chapter^="tir-"]').forEach((link) => {
       link.classList.toggle('is-dimmed', tiersHidden);
     });
     const tiersGroup = tocList.querySelector('[data-toc-group="uk-tiers"]');
